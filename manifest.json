@@ -1,0 +1,17 @@
+{
+  "name": "Kemer Fishing Guide",
+  "short_name": "Kemer Fishing",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eaf8fb",
+  "theme_color": "#eaf8fb",
+  "description": "Kemer kıyıları için hava, deniz ve balık aktivite rehberi.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

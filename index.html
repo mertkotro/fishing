@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf8fb">
+<meta name="description" content="Kemer kıyıları için hava, deniz ve balık aktivite rehberi.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Kemer Fishing</title>
+<style>
+:root{--bg:#eaf8fb;--paper:#f8fdff;--ink:#12394b;--muted:#668493;--line:#d3e9ef;--blue:#1c7893;--aqua:#30bdb2;--deep:#10465f;--soft:#dff3f6;--gold:#e7ad55;--shadow:0 12px 30px rgba(20,89,111,.10)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#dff4f7 0,#f4fbfd 36%,#eaf8fb 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:92px}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#0e607b,#42c9c0);display:grid;place-items:center;box-shadow:0 8px 18px #2c9ca733}.logo svg{width:35px;height:35px}
+.brand h1{font-size:19px;letter-spacing:2px;margin:0;color:#0e536c}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px;margin-top:3px}
+.iconbtn{border:1px solid #cce7ec;background:#ffffffb8;border-radius:15px;padding:10px 12px;color:var(--deep)}
+.hero{background:linear-gradient(135deg,#0f526d,#167e91 62%,#43bdb3);border-radius:26px;padding:20px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff25;border-radius:50%;right:-75px;top:-80px;box-shadow:0 0 0 22px #ffffff0d,0 0 0 48px #ffffff09}
+.eyebrow{font-size:11px;letter-spacing:1.4px;color:#c6f4ef;font-weight:700}
+.hero h2{font-size:27px;margin:7px 0 4px;position:relative;z-index:1}.hero p{margin:0;color:#d4f1f1;font-size:13px;position:relative;z-index:1}
+.hero-row{display:flex;align-items:end;justify-content:space-between;margin-top:20px;position:relative;z-index:1}
+.score{font-size:48px;line-height:1;font-weight:800}.score span{font-size:15px;font-weight:600;color:#c5efeb}
+.status{background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:9px 11px;font-size:11px;max-width:145px}
+.section{margin-top:23px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.section h3{font-size:16px;margin:0;color:#174b60}.sub{font-size:11px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 1px 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#ffffffb8;color:#426779;border-radius:13px;padding:10px 13px;white-space:nowrap;font-size:12px;font-weight:650}
+.chip.active{background:#147b91;color:#fff;border-color:#147b91;box-shadow:0 6px 14px #147b9128}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#ffffffc9;border:1px solid #d8edf1;border-radius:18px;padding:13px;box-shadow:0 4px 14px #24677a08}
+.metric .label{font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:21px;margin-top:5px;color:#14546b}.metric small{font-size:10px;color:var(--muted)}
+.notice{border-radius:14px;padding:11px 13px;background:#fff6e7;color:#805b20;font-size:11px;line-height:1.45;border:1px solid #f3dfb8}
+.timeline{background:#ffffffc9;border:1px solid var(--line);border-radius:19px;padding:13px;overflow:hidden}
+.hours{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.hour{min-width:62px;text-align:center}.hour b{font-size:11px}.hour .bar{height:65px;display:flex;align-items:end;margin:8px auto;width:19px;background:#e1f1f3;border-radius:9px;overflow:hidden}.hour .bar i{display:block;width:100%;background:linear-gradient(0deg,#1c8ba2,#56d1bd);border-radius:9px}.hour strong{font-size:12px;display:block;margin-top:5px}.hour small{font-size:10px;color:var(--muted)}
+.fishlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.fish{background:#fff;border:1px solid #d9edf1;border-radius:19px;overflow:hidden;box-shadow:0 6px 18px #1e61750c}
+.fish-art{height:112px;background:linear-gradient(140deg,#d8f0f3,#f4fbfc);display:grid;place-items:center;position:relative}
+.fish-art img{width:100%;height:100%;object-fit:cover}
+.fish-art .emoji{font-size:48px;filter:drop-shadow(0 6px 5px #1c667733)}
+.fish-info{padding:11px}.fish-title{display:flex;justify-content:space-between;gap:4px;align-items:center}.fish-title b{font-size:13px}.fish-title strong{font-size:12px;color:#148b83}
+.meter{height:5px;background:#e5f1f3;border-radius:10px;margin:8px 0;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#42c8b5,#16859b);border-radius:10px}
+.fish-info small{font-size:10px;color:var(--muted);line-height:1.4;display:block}
+.btn{border:0;border-radius:13px;padding:11px 14px;background:#147b91;color:#fff;font-weight:700;font-size:12px}
+.btn.secondary{background:#e1f3f5;color:#17647a;border:1px solid #cce7ec}
+.row{display:flex;align-items:center;gap:9px}.row>*{flex:1}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px}
+.panel h4{margin:0 0 9px;font-size:14px}.panel p{font-size:12px;line-height:1.55;color:#547382;margin:6px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#f8fdffed;backdrop-filter:blur(18px);border-top:1px solid #d3e9ef;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:20}
+.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.nav button{border:0;background:transparent;color:#7895a1;font-size:10px;padding:6px 2px;border-radius:12px}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:#087b8e;background:#e3f5f6;font-weight:800}
+.view{display:none}.view.active{display:block}
+select,input{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px;color:var(--ink);margin:5px 0 10px}
+label{font-size:11px;color:var(--muted);font-weight:700}
+.detail-hero{background:linear-gradient(140deg,#0f5872,#37b7b0);color:white;border-radius:21px;padding:18px;margin-bottom:13px}
+.detail-hero h2{margin:4px 0;font-size:25px}.detail-hero p{margin:0;color:#d7f7f3;font-size:12px}
+.tag{display:inline-block;background:#e4f5f5;color:#1a7280;border-radius:20px;padding:5px 8px;font-size:10px;margin:3px 3px 3px 0}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+footer{text-align:center;color:#8aa4ae;font-size:10px;padding:25px 8px}
+@media(min-width:600px){.fishlist{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand">
+  <div class="logo" aria-label="Deniz kızı dalga amblemi">
+   <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7c-7 8-8 16-3 23 3 4 2 8-2 11-4 3-10 3-15 1 4 9 12 14 22 14 11 0 19-7 21-17-5 4-11 4-15 1-4-3-5-7-2-11 5-7 2-15-6-22Z" fill="#E9FFFC"/><path d="M23 25c4-4 12-5 17-1M28 34c4 3 8 3 12 0M13 48c8-4 16-4 24 0 6 3 11 3 16 0" stroke="#69DCD0" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="19" r="2" fill="#12617A"/></svg>
+  </div>
+  <div><h1>KEŞİF / KEMER</h1><small>COASTAL FISHING GUIDE</small></div>
+ </div>
+ <button class="iconbtn" id="refreshBtn" aria-label="Verileri yenile">↻</button>
+</header>
+
+<section id="homeView" class="view active">
+ <div class="hero">
+  <div class="eyebrow" id="heroEyebrow">KEMER KIYILARI • CANLI KOŞULLAR</div>
+  <h2 id="areaTitle">Çamyuva</h2>
+  <p id="updated">Hava ve deniz verileri yükleniyor…</p>
+  <div class="hero-row">
+   <div><div class="score" id="overallScore">--<span>/100</span></div><div style="font-size:11px;color:#c9efed">Tahmini av aktivitesi</div></div>
+   <div class="status" id="statusText">Veriler bekleniyor</div>
+  </div>
+ </div>
+ <div class="section">
+  <div class="section-head"><h3>Avlak seçimi</h3><span class="sub">5 Kemer bölgesi</span></div>
+  <div class="chips" id="areaChips"></div>
+  <div class="row" style="margin-top:4px">
+   <button class="btn secondary" id="gpsBtn">⌖ Konumumu bul</button>
+   <button class="btn secondary" id="mapBtn">Haritada aç ↗</button>
+  </div>
+ </div>
+ <div class="section">
+  <div class="section-head"><h3>Şu anki koşullar</h3><span class="sub" id="weatherTime">Saatlik</span></div>
+  <div class="grid">
+   <div class="metric"><div class="label">Rüzgâr</div><strong id="wind">--</strong><small id="windDir">Yön bekleniyor</small></div>
+   <div class="metric"><div class="label">Dalga</div><strong id="wave">--</strong><small id="wavePeriod">Periyot bekleniyor</small></div>
+   <div class="metric"><div class="label">Deniz suyu</div><strong id="sst">--</strong><small>Yüzey sıcaklığı</small></div>
+   <div class="metric"><div class="label">Basınç</div><strong id="pressure">--</strong><small id="airtemp">Hava sıcaklığı --</small></div>
+  </div>
+  <p class="sub" id="sourceNote" style="margin:8px 3px">Kaynak: Open-Meteo hava ve deniz tahminleri.</p>
+ </div>
+ <div class="section">
+  <div class="section-head"><h3>Saatlik aktivite</h3><span class="sub">Önümüzdeki saatler</span></div>
+  <div class="timeline"><div class="hours" id="hourlyBars"><div class="empty">Tahmin verisi yükleniyor…</div></div></div>
+ </div>
+ <div class="section">
+  <div class="section-head"><h3>Bu saat hedeflenebilecek türler</h3><span class="sub">Tür bazında puan</span></div>
+  <div class="fishlist" id="fishList"></div>
+ </div>
+ <div class="section">
+  <div class="notice">ℹ️ Balıkların canlı konumunu doğrudan tespit etmiyoruz. Bu puanlar hava, deniz, saat ve mevsime dayalı tahminlerdir. Gerçek yakalama kayıtları eklendikçe yerel model geliştirilebilir.</div>
+ </div>
+</section>
+
+<section id="mapView" class="view">
+ <div class="section-head"><h3>Kemer avlak bölgeleri</h3><span class="sub">Bölge seç</span></div>
+ <div class="panel">
+  <p>Harita üzerinde bölgeyi seçebilir veya konumunu kullanarak en yakın avlak alanını bulabilirsin.</p>
+  <div id="areaList"></div>
+  <button class="btn" id="mapGps" style="width:100%;margin-top:8px">GPS ile en yakın bölgeyi bul</button>
+ </div>
+ <div class="section">
+  <div class="notice">Avlanma izni, plaj kullanımı, marina kuralları ve koruma alanları yerinde ayrıca kontrol edilmelidir. Harita işaretleri genel bölge merkezleridir; izinli av noktası garantisi değildir.</div>
+ </div>
+</section>
+
+<section id="speciesView" class="view">
+ <div class="section-head"><h3>Balık kütüphanesi</h3><span class="sub">Kemer için başlangıç rehberi</span></div>
+ <div class="notice">Türler, Akdeniz kıyı balıkçılığı için başlangıç kataloğudur. Her türün her avlakta bulunduğu doğrulanmış değildir.</div>
+ <div class="fishlist" id="libraryList" style="margin-top:12px"></div>
+</section>
+
+<section id="logView" class="view">
+ <div class="section-head"><h3>Av günlüğüm</h3><span class="sub">Bu telefonda saklanır</span></div>
+ <div class="panel">
+  <h4>Yeni yakalama kaydı</h4>
+  <label>Balık türü</label><select id="logFish"></select>
+  <label>Bölge</label><select id="logArea"></select>
+  <label>Yem / sahte</label><input id="logBait" placeholder="Örn. ekmek, karides, silikon">
+  <label>Not</label><input id="logNote" placeholder="Saat, hava, takım…">
+  <button class="btn" id="saveCatch" style="width:100%">Kaydı telefona ekle</button>
+ </div>
+ <div class="section"><div class="section-head"><h3>Kayıtlarım</h3><button class="iconbtn" id="exportBtn">Dışa aktar</button></div><div id="catchList"></div></div>
+</section>
+
+<section id="detailView" class="view">
+ <button class="btn secondary" id="backBtn">← Geri</button>
+ <div id="detailContent" style="margin-top:13px"></div>
+</section>
+<footer>İlk MVP • Kişisel av kayıtları bu cihazda tutulur • Tahminler garanti değildir.</footer>
+</div>
+<nav class="nav"><div class="navinner">
+ <button class="active" data-tab="homeView"><span>⌂</span>Özet</button>
+ <button data-tab="mapView"><span>⌖</span>Avlaklar</button>
+ <button data-tab="speciesView"><span>🐟</span>Balıklar</button>
+ <button data-tab="logView"><span>▤</span>Av günlüğü</button>
+</div></nav>
+<script>
+const AREAS=[
+ {id:"goynuk",name:"Göynük",lat:36.663,lon:30.565,desc:"Kıyı ve taşlık geçişleri incele."},
+ {id:"beldibi",name:"Beldibi",lat:36.725,lon:30.563,desc:"Kıyı yapısı ve açık sahil kesimleri."},
+ {id:"kemer",name:"Kemer Merkez",lat:36.601,lon:30.562,desc:"Marina çevresinde yerel kuralları kontrol et."},
+ {id:"kiris",name:"Kiriş",lat:36.570,lon:30.574,desc:"Kayalık kıyı ve derinlik geçişleri."},
+ {id:"tekirova",name:"Tekirova",lat:36.503,lon:30.528,desc:"Doğal kıyı ve kayalık habitatlar."}
+];
+const FISH=[
+ {id:"levrek",name:"Levrek",latin:"Dicentrarchus labrax",emoji:"🐟",habitat:"Kıyı geçişleri, taşlık alanlar ve yem balığı hareketi görülen sular.",methods:"Spin, LRF (küçük bireylerde uygun takım), yemli takım.",bait:"Minnow, silikon, karides veya uygun doğal yem.",gear:"2,10–2,70 m spin kamışı; dengeli 2500–4000 makine; örgü ip ve fluorocarbon lider. Sahte boyu ve takım, hedef balığa göre seçilir.",time:"Şafak ve gün batımı çevresi sık denenen zamanlardır.",score:0,image:"",credit:"",season:[1,2,3,4,10,11,12]},
+ {id:"cipura",name:"Çipura",latin:"Sparus aurata",emoji:"🐠",habitat:"Kumluk, çakıllık ve taş-kum geçişleri.",methods:"Hassas dip takımı.",bait:"Karides, mamun, midye ve bölgeye uygun doğal yem.",gear:"Kıyı yapısına göre 3,00–4,20 m dip/surf kamışı; uygun ağırlıkta kurşun; ince ama hedefe dayanıklı beden ve küçük/orta iğne.",time:"Sabah erken ve akşam saatleri denenebilir.",score:0,season:[3,4,5,6,9,10,11]},
+ {id:"karagoz",name:"Karagöz / Sargoz",latin:"Diplodus spp.",emoji:"🐟",habitat:"Kayalık, taşlık ve yosunlu kıyılar.",methods:"Dip takımı veya hafif yemli takım.",bait:"Karides, midye, yengeç parçaları ve uygun kurtlar.",gear:"Kıyı derinliğine göre 2,70–3,60 m kamış; sürtünmeye dayanıklı lider; bölgeye uygun iğne.",time:"Sabah, akşam ve ışığın azaldığı dönemler.",score:0,season:[2,3,4,5,9,10,11]},
+ {id:"mirmir",name:"Mırmır",latin:"Lithognathus mormyrus",emoji:"🐟",habitat:"Kumluk ve ince çakıllı zemin.",methods:"Hassas dip / surf takımı.",bait:"Boru kurdu, mamun ve deniz kurdu.",gear:"3,30–4,20 m surf kamışı; hassas uç; zemine göre kurşun ve ince beden.",time:"Akşam, gece ve sabah erken saatler denenir.",score:0,season:[4,5,6,7,8,9,10]},
+ {id:"kefal",name:"Kefal",latin:"Mugilidae",emoji:"🐟",habitat:"Liman dışı uygun kıyı, sakin koy ve yüzeyde beslenme görülen alanlar.",methods:"Şamandıralı veya hafif dip/yüzey takımı.",bait:"Ekmek içi, hamur ve mevzuata uygun yemler.",gear:"Hafif 3,00–4,00 m kamış, küçük şamandıra, ince misina ve küçük iğne.",time:"Gün ışığında yüzey hareketi takip edilir.",score:0,season:[1,2,3,4,5,9,10,11,12]},
+ {id:"izmarit",name:"İzmarit",latin:"Spicara smaris",emoji:"🐟",habitat:"Kıyıdan erişilebilen taşlık ve karışık zeminler.",methods:"İnce dip takımı veya küçük iğneli şamandıra.",bait:"Küçük karides, kurt ve uygun küçük yem parçaları.",gear:"Hassas hafif kamış, küçük iğne, ince beden ve hafif kurşun.",time:"Gün içinde sürü hareketine göre değişebilir.",score:0,season:[1,2,3,4,5,9,10,11,12]},
+ {id:"barakuda",name:"Baraküda",latin:"Sphyraena spp.",emoji:"🐟",habitat:"Açık kıyı, kayalık burunlar ve avcı balık hareketi olan kesimler.",methods:"Spin.",bait:"Minnow, metal jig ve uygun silikonlar.",gear:"Orta güçlü spin takımı, uygun lider ve dişlere karşı dayanıklı bağlantı.",time:"Şafak ve alacakaranlıkta denenebilir.",score:0,season:[3,4,5,9,10,11]},
+ {id:"kalamar",name:"Kalamar",latin:"Loligo vulgaris",emoji:"🦑",habitat:"Işıklı kıyıların dışı, liman dışındaki uygun ve izinli kıyılar.",methods:"Eging.",bait:"Kalamar zokası (egi).",gear:"Hassas eging kamışı, dengeli makine, ince örgü ip ve uygun lider.",time:"Alacakaranlık ve gece denemeleri yaygındır.",score:0,season:[1,2,3,10,11,12]},
+ {id:"mercan",name:"Mercan",latin:"Pagellus spp.",emoji:"🐟",habitat:"Daha derin taşlık ve karışık zeminler; kıyıdan erişim her noktada mümkün olmayabilir.",methods:"Dip takımı; derinliğe uygun ekipman.",bait:"Karides, sardalya parçası ve uygun doğal yem.",gear:"Derinlik ve akıntıya göre seçilen dip kamışı, makine, kurşun ve iğne.",time:"Yerel derinlik ve akıntıya göre değişir.",score:0,season:[2,3,4,5,9,10,11]}
+];
+let selected=AREAS[0], weather=null, marine=null, lastUpdated=null, currentScores=[];
+const $=id=>document.getElementById(id);
+function nav(tab){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(tab).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.tab)));
+function renderAreas(){
+ $("areaChips").innerHTML=AREAS.map(a=>`<button class="chip ${a.id===selected.id?"active":""}" data-area="${a.id}">${a.name}</button>`).join("");
+ $("areaList").innerHTML=AREAS.map(a=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:13px">${a.name}</b><div class="sub">${a.desc}</div></div><button class="btn secondary" data-area="${a.id}">Seç</button></div>`).join("");
+ document.querySelectorAll("[data-area]").forEach(b=>b.addEventListener("click",()=>chooseArea(b.dataset.area)));
+}
+function chooseArea(id){selected=AREAS.find(a=>a.id===id)||AREAS[0];renderAreas();loadData();}
+function nearestArea(lat,lon){return AREAS.map(a=>({...a,d:Math.hypot((a.lat-lat)*111,(a.lon-lon)*89)})).sort((a,b)=>a.d-b.d)[0];}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("Veri servisine ulaşılamadı");return r.json();}
+async function loadData(){
+ $("areaTitle").textContent=selected.name;$("updated").textContent="Hava ve deniz tahminleri alınıyor…";$("statusText").textContent="Veriler yükleniyor";
+ const wurl=`https://api.open-meteo.com/v1/forecast?latitude=${selected.lat}&longitude=${selected.lon}&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=sunrise,sunset&timezone=Europe%2FIstanbul&forecast_days=3`;
+ const murl=`https://marine-api.open-meteo.com/v1/marine?latitude=${selected.lat}&longitude=${selected.lon}&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction&timezone=Europe%2FIstanbul&forecast_days=3`;
+ try{
+  const results=await Promise.allSettled([getJSON(wurl),getJSON(murl)]);
+  weather=results[0].status==="fulfilled"?results[0].value:null;marine=results[1].status==="fulfilled"?results[1].value:null;
+  if(!weather&&!marine)throw new Error("Hava ve deniz verileri şu anda alınamadı.");
+  lastUpdated=new Date();renderConditions();renderHourly();renderFish();
+  $("updated").textContent=`Son veri isteği: ${lastUpdated.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})} · Tahmin verisi`;
+  $("statusText").textContent=weather&&marine?"Hava + deniz verisi bağlı":weather?"Hava verisi bağlı · Deniz verisi yok":"Deniz verisi bağlı · Hava verisi yok";
+ }catch(e){$("updated").textContent=e.message;$("statusText").textContent="Bağlantı bekleniyor";$("sourceNote").textContent="İnternet bağlantını kontrol edip yenilemeyi dene."}
+}
+function currentIndex(times){const now=new Date();let best=0,delta=Infinity;times.forEach((t,i)=>{let d=Math.abs(new Date(t)-now);if(d<delta){delta=d;best=i}});return best;}
+function val(obj,key,i){return obj?.hourly?.[key]?.[i]??null}
+function fmt(v,unit="",digits=0){return v==null?"--":`${Number(v).toFixed(digits)}${unit}`}
+function dir(deg){if(deg==null)return"Yön yok";return["K","KD","D","GD","G","GB","B","KB"][Math.round(deg/45)%8]}
+function renderConditions(){
+ const times=weather?.hourly?.time||marine?.hourly?.time||[];const i=currentIndex(times);
+ $("wind").textContent=fmt(val(weather,"wind_speed_10m",i)," km/sa");$("windDir").textContent=weather?`${dir(val(weather,"wind_direction_10m",i))} yönü · hamle ${fmt(val(weather,"wind_gusts_10m",i)," km/sa")}`:"Hava verisi yok";
+ $("wave").textContent=fmt(val(marine,"wave_height",i)," m",1);$("wavePeriod").textContent=`Periyot ${fmt(val(marine,"wave_period",i)," sn",0)}`;
+ $("sst").textContent=fmt(val(marine,"sea_surface_temperature",i),"°C",1);
+ $("pressure").textContent=fmt(val(weather,"pressure_msl",i)," hPa",0);$("airtemp").textContent=`Hava ${fmt(val(weather,"temperature_2m",i),"°C",0)}`;
+ $("weatherTime").textContent=times[i]?new Date(times[i]).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"Saatlik";
+}
+function clamp(n){return Math.max(8,Math.min(96,Math.round(n)));}
+function scoreAt(i){
+ const times=weather?.hourly?.time||marine?.hourly?.time||[];const t=times[i]?new Date(times[i]):new Date();const h=t.getHours(),month=t.getMonth()+1;
+ const wind=val(weather,"wind_speed_10m",i),gust=val(weather,"wind_gusts_10m",i),wave=val(marine,"wave_height",i),pressure=val(weather,"pressure_msl",i),cloud=val(weather,"cloud_cover",i),sst=val(marine,"sea_surface_temperature",i);
+ let base=54;
+ if(wind!=null)base+=wind>=5&&wind<=18?8:wind>28?-22:wind<3?-2:-5;
+ if(gust!=null&&wind!=null&&gust-wind>15)base-=8;
+ if(wave!=null)base+=wave<0.5?8:wave<1?3:wave<1.5?-8:-20;
+ if(pressure!=null)base+=pressure>=1008&&pressure<=1022?3:pressure<1000?-7:0;
+ if(cloud!=null)base+=cloud>=20&&cloud<=75?3:0;
+ if(h>=5&&h<=8||h>=17&&h<=20)base+=9;else if(h>=11&&h<=15)base-=4;
+ return clamp(base);
+}
+function fishScore(f,i){
+ const times=weather?.hourly?.time||marine?.hourly?.time||[];const t=times[i]?new Date(times[i]):new Date();let s=scoreAt(i);
+ const h=t.getHours(),month=t.getMonth()+1;
+ if(!f.season.includes(month))s-=13;else s+=5;
+ if(["levrek","barakuda","kalamar"].includes(f.id)&&(h<8||h>=17))s+=7;
+ if(["mirmir","cipura","karagoz"].includes(f.id)&&(h<8||h>=18))s+=4;
+ if(f.id==="kefal"&&h>=9&&h<=16)s+=4;
+ const wave=val(marine,"wave_height",i);
+ if(wave!=null&&wave>1.5&&["kefal","mirmir"].includes(f.id))s-=7;
+ return clamp(s);
+}
+function renderHourly(){
+ const times=weather?.hourly?.time||marine?.hourly?.time||[];if(!times.length){$("hourlyBars").innerHTML='<div class="empty">Saatlik tahmin bulunamadı.</div>';return}
+ const now=new Date(),start=currentIndex(times);const inds=[];for(let k=0;k<12;k++){let ix=start+k*2;if(ix<times.length)inds.push(ix)}
+ $("hourlyBars").innerHTML=inds.map(i=>{let t=new Date(times[i]),s=scoreAt(i);return `<div class="hour"><b>${t.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</b><div class="bar"><i style="height:${s}%"></i></div><strong>${s}</strong><small>${fmt(val(weather,"temperature_2m",i),"°",0)}</small></div>`}).join("");
+}
+function renderFish(){
+ const times=weather?.hourly?.time||marine?.hourly?.time||[];const i=times.length?currentIndex(times):0;
+ currentScores=FISH.map(f=>({...f,score:fishScore(f,i)})).sort((a,b)=>b.score-a.score);
+ $("overallScore").innerHTML=`${currentScores.length?Math.round(currentScores.reduce((a,f)=>a+f.score,0)/currentScores.length):"--"}<span>/100</span>`;
+ $("fishList").innerHTML=currentScores.slice(0,6).map(f=>fishCard(f)).join("");
+ $("libraryList").innerHTML=FISH.map(f=>fishCard({...f,score:fishScore(f,i)})).join("");
+ document.querySelectorAll("[data-fish]").forEach(b=>b.addEventListener("click",()=>showFish(b.dataset.fish)));
+}
+function fishCard(f){return `<article class="fish"><div class="fish-art">${f.image?`<img src="${f.image}" alt="${f.name}" loading="lazy" onerror="this.remove();this.parentElement.innerHTML='<div class=\"emoji\">${f.emoji}</div>'">`:`<div class="emoji">${f.emoji}</div>`}</div><div class="fish-info"><div class="fish-title"><b>${f.name}</b><strong>${f.score}/100</strong></div><div class="meter"><i style="width:${f.score}%"></i></div><small>${f.methods}</small><button class="btn secondary" data-fish="${f.id}" style="width:100%;margin-top:9px">Av rehberini aç</button></div></article>`}
+function showFish(id){
+ const f=FISH.find(x=>x.id===id);if(!f)return;
+ const times=weather?.hourly?.time||marine?.hourly?.time||[];const i=times.length?currentIndex(times):0;const s=fishScore(f,i);
+ $("detailContent").innerHTML=`<div class="detail-hero">${f.image?`<img src="${f.image}" alt="${f.name}" style="width:100%;height:155px;object-fit:cover;border-radius:14px;margin-bottom:12px">`:""}<div style="font-size:12px;color:#d3f5ef">TÜR REHBERİ · ${selected.name.toUpperCase()}</div><h2>${f.emoji} ${f.name}</h2><p>${f.latin}</p><div style="font-size:38px;font-weight:800;margin-top:15px">${s}<span style="font-size:14px">/100</span></div><p>Mevcut koşullara göre tahmini aktivite</p></div><div class="panel"><h4>Habitat</h4><p>${f.habitat}</p><h4>Hangi yöntemle tutulur?</h4><p>${f.methods}</p><h4>Yem seçenekleri</h4><p>${f.bait}</p><h4>Olta ve ekipman</h4><p>${f.gear}</p><h4>Hangi saatlerde?</h4><p>${f.time}</p><h4>Mevsim</h4><p>${f.season.map(m=>["","Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"][m]).join(" · ")}</p><div class="notice">Bu içerik başlangıç rehberidir. Yerel varlık, av verimi ve yasal boy/kota bilgileri ayrıca doğrulanmalıdır. Av öncesi güncel mevzuatı kontrol et.</div></div>`;
+ nav("detailView");
+}
+$("backBtn").addEventListener("click",()=>nav("speciesView"));
+function useGPS(){
+ if(!navigator.geolocation){alert("Bu tarayıcı konum desteği sunmuyor.");return}
+ $("gpsBtn").textContent="Konum aranıyor…";
+ navigator.geolocation.getCurrentPosition(pos=>{const a=nearestArea(pos.coords.latitude,pos.coords.longitude);chooseArea(a.id);$("gpsBtn").textContent=`⌖ Yakın bölge: ${a.name}`;},err=>{alert("Konum alınamadı. Safari ayarlarından konum iznini kontrol et veya bölgeyi elle seç.");$("gpsBtn").textContent="⌖ Konumumu bul";},{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
+}
+$("gpsBtn").addEventListener("click",useGPS);$("mapGps").addEventListener("click",useGPS);
+$("mapBtn").addEventListener("click",()=>window.open(`https://www.openstreetmap.org/?mlat=${selected.lat}&mlon=${selected.lon}#map=13/${selected.lat}/${selected.lon}`,"_blank"));
+$("refreshBtn").addEventListener("click",loadData);
+function loadLogs(){
+ const logs=JSON.parse(localStorage.getItem("kemer-fishing-logs")||"[]");
+ $("catchList").innerHTML=logs.length?logs.slice().reverse().map((x,i)=>`<div class="panel" style="margin-top:9px"><div class="row"><b>${x.fish}</b><small>${x.date}</small></div><p>${x.area} · ${x.bait||"Yem belirtilmedi"}</p><p>${x.note||""}</p><button class="btn secondary" data-delete="${logs.length-1-i}">Kaydı sil</button></div>`).join(""):'<div class="empty">Henüz kayıt yok. İlk avını buraya ekleyebilirsin.</div>';
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{let a=JSON.parse(localStorage.getItem("kemer-fishing-logs")||"[]");a.splice(Number(b.dataset.delete),1);localStorage.setItem("kemer-fishing-logs",JSON.stringify(a));loadLogs()}));
+}
+$("logFish").innerHTML=FISH.map(f=>`<option>${f.name}</option>`).join("");$("logArea").innerHTML=AREAS.map(a=>`<option>${a.name}</option>`).join("");
+$("saveCatch").addEventListener("click",()=>{let a=JSON.parse(localStorage.getItem("kemer-fishing-logs")||"[]");a.push({fish:$("logFish").value,area:$("logArea").value,bait:$("logBait").value,note:$("logNote").value,date:new Date().toLocaleString("tr-TR")});localStorage.setItem("kemer-fishing-logs",JSON.stringify(a));$("logBait").value="";$("logNote").value="";loadLogs();alert("Av kaydı bu telefona kaydedildi.")});
+$("exportBtn").addEventListener("click",()=>{let data=localStorage.getItem("kemer-fishing-logs")||"[]";let blob=new Blob([data],{type:"application/json"});let u=URL.createObjectURL(blob);let a=document.createElement("a");a.href=u;a.download="kemer-av-gunlugum.json";a.click();URL.revokeObjectURL(u)});
+async function loadFishPhotos(){
+ for(const f of FISH){
+  try{
+   const q=encodeURIComponent(f.latin);
+   const url=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&format=json&origin=*`;
+   const data=await getJSON(url);const page=Object.values(data.query?.pages||{})[0];const info=page?.imageinfo?.[0];
+   if(info?.thumburl){f.image=info.thumburl;f.credit=page.title||"Wikimedia Commons";}
+  }catch(e){}
+ }
+ renderFish();
+}
+renderAreas();renderFish();loadLogs();loadData();loadFishPhotos();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
