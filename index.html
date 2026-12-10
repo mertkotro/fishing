@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061522"><meta name="description" content="MERMAID — Kemer balıkçılık asistanı">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>MERMAID Fishing</title></head><body>
+<header><img src="./assets/icon-192.png"><div><b>MERMAID</b><small>KEMER FISHING COMPANION</small></div><button id="install" hidden>＋</button></header>
+<main>
+<section class="hero"><small>DENİZİN NABZINI TUT</small><h1>Av günün<br><em>başlasın.</em></h1><p>Kemer kıyıları için hava, deniz ve kişisel av günlüğün.</p>
+<label class="region">⌖ <select id="region"><option>Çamyuva</option><option>Kemer Merkez</option><option>Göynük</option><option>Beldibi</option><option>Kiriş</option><option>Tekirova</option></select></label></section>
+<section class="score"><div><small>BUGÜNÜN BALIK SKORU</small><p id="scoreText">Koşullar yükleniyor…</p></div><strong id="score">--<small>/100</small></strong><div class="bar"><i id="bar"></i></div><small id="reason">Ön değerlendirme; av garantisi değildir.</small></section>
+<section><div class="heading"><div><small>CANLI KOŞULLAR</small><h2>Deniz raporu</h2></div><small id="updated">Veri bekleniyor</small></div><div class="metrics">
+<div><small>HAVA</small><b id="air">--°</b><small>Sıcaklık</small></div><div><small>RÜZGÂR</small><b id="wind">--</b><small>km/sa</small></div><div><small>DENİZ</small><b id="sea">--°</b><small>Su sıcaklığı</small></div><div><small>DALGA</small><b id="wave">--</b><small>Metre</small></div></div><p class="note">Veriler Open-Meteo servislerinden alınır; model kapsamına göre bazı değerler bulunmayabilir.</p></section>
+<section><div class="heading"><div><small>KIYI REHBERİ</small><h2>Bölge haritası</h2></div><small class="pill">KEMER / ANTALYA</small></div><div id="map"></div><p class="note">İşaretçiler yalnızca bölge merkezleridir; doğrulanmış avlak veya balık konumu değildir.</p></section>
+<section><div class="heading"><div><small>AKDENİZ TÜRLERİ</small><h2>Hedef balıklar</h2></div></div><div class="fishgrid">
+<article><div class="fish f1"></div><b>Levrek</b><small>Dicentrarchus labrax</small></article>
+<article><div class="fish f2"></div><b>Çipura</b><small>Sparus aurata</small></article>
+<article><div class="fish f3"></div><b>Kefal</b><small>Mugilidae</small></article>
+<article><div class="fish f4"></div><b>İstavrit</b><small>Trachurus spp.</small></article></div><p class="note">Tür fotoğrafları ve ayrıntılı tür rehberi bu başlangıç paketinde henüz ekli değildir. Renkli görsel alanları geçicidir.</p></section>
+<section><div class="heading"><div><small>KİŞİSEL KAYIT</small><h2>Av günlüğüm</h2></div><small class="pill" id="count">0 KAYIT</small></div>
+<form id="form"><div class="fields"><label>Balık türü<input id="species" required placeholder="Örn. Levrek"></label><label>Boy (cm)<input id="length" type="number" min="0" placeholder="28"></label><label>Bölge<select id="catchRegion"><option>Çamyuva</option><option>Kemer Merkez</option><option>Göynük</option><option>Beldibi</option><option>Kiriş</option><option>Tekirova</option></select></label><label>Yem / sahte<input id="bait" placeholder="Örn. Karides"></label></div><button class="primary">＋ Av kaydı ekle</button></form><div id="records"></div><button class="secondary" id="export">Kayıtları JSON dışa aktar</button></section>
+</main><nav><a href="#">⌂<small>Panel</small></a><a href="#map">⌖<small>Harita</small></a><a href="#form">＋<small>Av günlüğü</small></a></nav><footer>MERMAID · Kişisel balıkçılık asistanın</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="./app.js"></script></body></html>
